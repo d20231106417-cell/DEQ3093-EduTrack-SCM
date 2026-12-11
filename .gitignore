@@ -1,9 +1,0 @@
-.env
-.env.*
-!.env.example
-/config/database.local.php
-/vendor/
-/node_modules/
-/.DS_Store
-*.log
-.phpunit.cache/
