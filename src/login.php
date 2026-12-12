@@ -29,3 +29,5 @@ if ($error) echo '<p class="alert">' . e($error) . '</p>';
 <button>Sign in</button>
 </form>
 <?php page_footer(); ?>
+
+//test
