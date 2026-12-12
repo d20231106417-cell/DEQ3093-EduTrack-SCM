@@ -7,3 +7,62 @@ label{display:block;font-weight:bold;margin:.8rem 0}input,textarea{display:block
 button,.button{display:inline-block;background:#1764a5;color:#fff;padding:.7rem 1rem;border:0;border-radius:7px;text-decoration:none;font-weight:bold;cursor:pointer}.secondary{background:#e8eef6;color:#173b67}
 .alert{background:#fff0ee;color:#8c251b;padding:.8rem;border-radius:8px}.success{background:#e9f8ef;color:#17613a;padding:.8rem;border-radius:8px}
 table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:.7rem;border:1px solid #dce4ef;text-align:left}.table-wrap{overflow:auto}footer{text-align:center;padding:1.5rem;color:#63758c}
+
+
+/* CR-002: Print-friendly portfolio summary */
+@media print {
+    /* Hide navigation, forms, footer and print controls */
+    header,
+    nav,
+    form,
+    footer,
+    button,
+    .no-print {
+        display: none !important;
+    }
+
+    /* Clean print layout */
+    :root,
+    body {
+        background: #fff !important;
+        color: #17243a !important;
+        font-family: Arial, sans-serif;
+    }
+
+    main {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        min-height: auto;
+    }
+
+    /* Portfolio entries */
+    .portfolio-container {
+        width: 100%;
+    }
+
+    .portfolio-entry {
+        background: #fff !important;
+        color: #17243a !important;
+        border: 1px solid #ccc !important;
+        border-radius: 0;
+        box-shadow: none !important;
+        margin: 0 0 16px;
+        padding: 16px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .portfolio-entry h3 {
+        color: #173b67;
+    }
+
+    .portfolio-entry p {
+        white-space: normal;
+    }
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+}
