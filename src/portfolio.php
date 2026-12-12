@@ -13,6 +13,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $stmt = db()->prepare('SELECT title,description,created_at FROM portfolio_items WHERE user_id = ? ORDER BY created_at DESC');
 $stmt->execute([$user['id']]); $items = $stmt->fetchAll();
 page_header('My portfolio');
+
+<button type="button" onclick="window.print()" class="print-btn">
+    Print / Save as PDF
+</button>
+    
 if ($message) echo '<p class="success">' . e($message) . '</p>';
 ?>
 <form method="post" class="panel">
