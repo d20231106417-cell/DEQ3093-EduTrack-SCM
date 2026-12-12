@@ -5,7 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
     // Baseline v1.0.0 behavior: trims surrounding whitespace only.
     // CR-001 will add case normalization through an approved hotfix PR.
-    $email = trim((string)($_POST['email'] ?? ''));
+    strtolower(trim((string)($_POST['email'] ?? '')));
     $password = (string)($_POST['password'] ?? '');
     $stmt = db()->prepare('SELECT id,name,email,password_hash,role FROM users WHERE email = ? LIMIT 1');
     $stmt->execute([$email]);
