@@ -1,0 +1,50 @@
+name: Change Request (CR)
+description: Submit a controlled change for EduTrack.
+title: "[CR-XXX] "
+labels: ["change-request", "submitted"]
+body:
+  - type: input
+    id: cr_id
+    attributes:
+      label: Change Request ID
+      placeholder: CR-001
+    validations:
+      required: true
+  - type: input
+    id: requester
+    attributes:
+      label: Requester
+    validations:
+      required: true
+  - type: input
+    id: affected_cis
+    attributes:
+      label: Affected Configuration Items
+      placeholder: CI-SRC-001, CI-SRC-002
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: ["Critical", "High", "Medium", "Low"]
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description and justification
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact analysis — Cost, Time, Risk/Security, Functionality
+      description: Assess all four dimensions before approval.
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: PM/CCB decision and review votes
+      description: Record approver names, votes, decision and date.
