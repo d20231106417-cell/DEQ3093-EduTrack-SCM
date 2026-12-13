@@ -9,6 +9,6 @@
 
 ## v1.1.0 — Planned change-controlled release
 - CR-001: Normalize email input to address case/whitespace mismatch during authentication.
-- CR-002: Add a printable student portfolio summary (approved extension).
+- CR-002: Add a printable student portfolio summary with print-friendly formatting (approved extension).
 - CR-003: Add/verify composite index for student assessment lookup (approved performance change).
 - CR-004: High-risk third-party payment integration proposal — deferred/rejected; not included in this educational product.
