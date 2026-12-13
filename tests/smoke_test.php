@@ -1,4 +1,5 @@
 <?php
+
 $root = dirname(__DIR__);
 
 $required = [
