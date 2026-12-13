@@ -40,17 +40,12 @@ foreach ([
     }
 }
 
-// CR-003: Verify portfolio composite index
-$indexChecks = [
-    'idx_portfolio_user_created',
-    'KEY idx_portfolio_user_created (user_id, created_at)'
-];
+// CR-003: Check composite index
+$indexPattern = '/INDEX\s+idx_portfolio_user_created\s*\(\s*user_id\s*,\s*created_at\s*\)/i';
 
-foreach ($indexChecks as $needle) {
-    if (strpos($schema, $needle) === false) {
-        fwrite(STDERR, "CR-003 index check failed: {$needle}\n");
-        exit(1);
-    }
+if (!preg_match($indexPattern, $schema)) {
+    fwrite(STDERR, "CR-003 index check failed: idx_portfolio_user_created\n");
+    exit(1);
 }
 
 echo "EduTrack repository smoke checks passed.\n";
